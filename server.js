@@ -7,9 +7,9 @@ const { Server } = require('socket.io');
 const PORT = Number(process.env.PORT) || 3000;
 
 const app = express();
-const SPEC_DOC = '초록숲동물원_개발명세서_요약본.docx';
+const SPEC_DOC = '초록숲동물원_개발명세서_요약본.pdf';
 
-// Activity helper: students download the (summary) development specification here
+// Activity helper: students download the (summary) development specification (PDF) here
 app.get('/download/spec', (req, res) => {
   res.download(path.join(__dirname, SPEC_DOC), SPEC_DOC, (err) => {
     if (err && !res.headersSent) res.status(404).type('text').send('명세서 파일을 찾을 수 없어요.');
