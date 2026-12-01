@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>초록숲 동물원 · 입장권 예매</title>
+  <meta name="description" content="초록숲 동물원 운영 안내, 동물 친구 소개, 입장권 예매" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%92%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- S-00 닉네임 입장 화면 -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate-card" id="gate-form" novalidate>
+      <p class="gate-brand">초록숲 동물원</p>
+      <h1 id="gate-title">초록숲 동물원에 오신 걸 환영해요!</h1>
+      <p class="gate-desc">함께 둘러볼 친구들에게 보여 줄 닉네임을 정해 주세요.</p>
+      <label class="field">
+        <span class="sr-only">닉네임</span>
+        <input id="gate-input" type="text" maxlength="10" placeholder="예: 용감한 사자" autocomplete="off" />
+      </label>
+      <p class="error" id="gate-error" role="alert"></p>
+      <button class="btn btn-orange btn-block" type="submit" id="gate-submit">입장하기</button>
+      <p class="gate-status" id="gate-status"></p>
+    </form>
+  </div>
+
+  <!-- C-01 공통 헤더 -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#home" data-route="home" aria-label="초록숲 동물원 홈">
+        <span class="logo-text">초록숲 동물원</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="주요 메뉴">
+        <a href="#home" data-route="home">홈</a>
+        <a href="#animals" data-route="animals">동물 친구들</a>
+        <a href="#ticket" data-route="ticket">입장권 예매</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="online" id="online" title="지금 함께 보고 있는 사람">
+          <span class="facepile" id="facepile" aria-hidden="true"></span>
+          <span class="online-dot" aria-hidden="true"></span>
+          <span><b id="online-count">1</b>명<span class="online-suffix"> 접속 중</span></span>
+        </div>
+        <a class="btn btn-orange btn-sm" href="#animals" id="header-cta">예매하기</a>
+        <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+          <svg class="ico ico-open" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><svg class="ico ico-close" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- S-01 홈 -->
+    <section class="screen" data-screen="home" aria-label="홈">
+      <div class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">초록숲 동물원</p>
+            <h1 class="hero-title">오늘은 초록숲에서<br />동물 친구들을 만나요</h1>
+            <p class="hero-desc">동물 친구 8마리가 여러분을 기다리고 있어요.</p>
+            <div class="hero-actions">
+              <a class="btn btn-orange btn-lg" href="#ticket">입장권 예매하러 가기</a>
+              <a class="btn btn-outline btn-lg" href="#animals">동물 친구들 보기</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="bubble b1">🦒</div>
+            <div class="bubble b2">🐘</div>
+            <div class="bubble b3">🐧</div>
+            <div class="bubble b4">🦩</div>
+            <div class="bubble b5">🦦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="info-icon"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg></div>
+            <h2 class="info-label">운영 시간</h2>
+            <p class="info-value" id="info-hours"></p>
+            <p class="info-sub">입장 마감 17:00</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM157.66,170.34a8,8,0,0,1-11.32,11.32L128,163.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L116.69,152,98.34,133.66a8,8,0,0,1,11.32-11.32L128,140.69l18.34-18.35a8,8,0,0,1,11.32,11.32L139.31,152ZM208,80H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg></div>
+            <h2 class="info-label">휴무일</h2>
+            <p class="info-value">매주 월요일</p>
+            <p class="info-sub">월요일에는 예매할 수 없어요</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg></div>
+            <h2 class="info-label">오시는 길</h2>
+            <p class="info-value">초록시 숲길 25</p>
+            <p class="info-sub">초록숲역 2번 출구에서 걸어서 5분</p>
+          </article>
+        </div>
+
+        <section class="rules">
+          <h2 class="section-title">관람할 때 꼭 지켜 주세요</h2>
+          <ol class="rule-list">
+            <li><span class="rule-num">1</span>동물에게 먹이를 주지 않아요.</li>
+            <li><span class="rule-num">2</span>유리창을 두드리지 않아요.</li>
+            <li><span class="rule-num">3</span>쓰레기는 꼭 가지고 돌아가요.</li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- S-02 동물 친구들 -->
+    <section class="screen" data-screen="animals" aria-label="동물 친구들" hidden>
+      <div class="wrap page">
+        <div class="page-head">
+          <h1 class="page-title">동물 친구들</h1>
+          <p class="page-desc">초록숲 동물원에 사는 친구들을 소개해요.</p>
+        </div>
+
+        <div class="tabs" role="tablist" id="zone-tabs">
+          <button type="button" role="tab" data-zone="all" aria-selected="true">전체</button>
+          <button type="button" role="tab" data-zone="grass" aria-selected="false">초원</button>
+          <button type="button" role="tab" data-zone="forest" aria-selected="false">숲</button>
+          <button type="button" role="tab" data-zone="water" aria-selected="false">물가</button>
+        </div>
+
+        <div class="list-bar">
+          <p class="count">총 <b id="animal-count">0</b>마리</p>
+          <label class="select">
+            <span class="sr-only">정렬</span>
+            <select id="sort-select">
+              <option value="name">가나다순</option>
+              <option value="feed">먹이 주는 시간순</option>
+            </select>
+            <svg class="ico select-caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg>
+          </label>
+        </div>
+
+        <ul class="animal-grid" id="animal-grid"></ul>
+      </div>
+    </section>
+
+    <!-- S-03 입장권 예매 -->
+    <section class="screen" data-screen="ticket" aria-label="입장권 예매" hidden>
+      <div class="wrap page">
+        <div class="page-head">
+          <h1 class="page-title">입장권 예매</h1>
+          <p class="page-desc">방문할 날짜와 인원을 골라 주세요.</p>
+        </div>
+
+        <form class="ticket-layout" id="ticket-form" novalidate>
+          <div class="ticket-main">
+            <fieldset class="panel">
+              <legend class="panel-title"><span class="step">1</span>방문 날짜</legend>
+              <div class="date-row" id="date-row"></div>
+              <p class="error" data-error="date"></p>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend class="panel-title"><span class="step">2</span>인원 선택</legend>
+              <ul class="ticket-types" id="ticket-types"></ul>
+              <p class="error" data-error="qty"></p>
+            </fieldset>
+
+            <fieldset class="panel">
+              <legend class="panel-title"><span class="step">3</span>예매자 정보</legend>
+              <label class="field">
+                <span class="field-label">예매자 이름</span>
+                <input id="buyer-name" type="text" maxlength="20" placeholder="이름을 입력해 주세요" autocomplete="off" />
+              </label>
+              <p class="error" data-error="name"></p>
+
+              <label class="field">
+                <span class="field-label">휴대폰 번호</span>
+                <input id="buyer-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="숫자만 입력 (예: 01012345678)" autocomplete="off" />
+              </label>
+              <p class="error" data-error="phone"></p>
+
+              <label class="check">
+                <input id="agree" type="checkbox" />
+                <span class="check-box" aria-hidden="true"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span>
+                <span>관람 안내를 모두 확인했어요.</span>
+              </label>
+              <p class="error" data-error="agree"></p>
+            </fieldset>
+          </div>
+
+          <aside class="summary" aria-label="예매 요약">
+            <h2 class="summary-title">예매 요약</h2>
+            <dl class="summary-date">
+              <dt>방문 날짜</dt>
+              <dd id="sum-date">날짜를 골라 주세요</dd>
+            </dl>
+            <ul class="summary-lines" id="sum-lines"></ul>
+            <div class="summary-count">
+              <span>총</span><span id="sum-count">0장</span>
+            </div>
+            <div class="summary-total">
+              <span>총 결제 금액</span>
+              <strong id="sum-total">0원</strong>
+            </div>
+            <button class="btn btn-orange btn-block btn-lg" type="submit">예매 완료하기</button>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- S-04 예매 완료 -->
+    <section class="screen" data-screen="done" aria-label="예매 완료" hidden>
+      <div class="wrap page">
+        <div class="done-card">
+          <div class="done-check" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>
+          </div>
+          <h1 class="done-title">예매가 완료되었어요!</h1>
+          <p class="done-desc">입장할 때 아래 예매 번호를 보여 주세요.</p>
+          <dl class="receipt" id="receipt"></dl>
+          <div class="done-actions">
+            <a class="btn btn-orange btn-lg" href="#home">홈으로 가기</a>
+            <a class="btn btn-outline btn-lg" href="#ticket">다시 예매하기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- C-02 공통 푸터 -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">초록숲 동물원</p>
+        <p>주소 초록시 숲길 25 · 전화 031-123-4567</p>
+      </div>
+      <p class="footer-copy">© 2026 초록숲 동물원</p>
+    </div>
+  </footer>
+
+  <!-- 활동 도우미: 개발 명세서(요약본) 내려받기 -->
+  <a class="helper-dl" href="/download/spec" download="초록숲동물원_개발명세서_요약본.docx" title="개발 명세서(요약본) 내려받기">
+    <svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34Zm-56,83.32-24,24a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L120,164.69V120a8,8,0,0,1,16,0v44.69l10.34-10.35a8,8,0,0,1,11.32,11.32ZM152,88V44l44,44Z"/></svg>
+    <span class="helper-dl-text">명세서 받기</span>
+  </a>
+
+  <div id="cursor-layer" aria-hidden="true"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+  <script src="cursors.js"></script>
+</body>
+</html>

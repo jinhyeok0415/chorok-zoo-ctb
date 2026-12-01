@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# 진행자용 자료 - 학생이 볼 수 있는 저장소에는 올리지 않아요
+BUG_ANSWER_KEY.md
+CTB.md
+
+# local tooling (not needed to run the site)
+.agents/
+.claude/
+skills-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.log
+.env

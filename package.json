@@ -1,0 +1,17 @@
+{
+  "name": "chorok-zoo-ctb",
+  "version": "1.0.0",
+  "description": "CTB(Catch The Bug) 활동용 - 초록숲 동물원 입장권 예매 웹사이트",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
